@@ -16,7 +16,7 @@ PAUSA = 1.5                     # segundos entre chamadas (gentil com os limites
 # (c) movimento de preco
 MOV_24H_PCT = 10.0              # alerta se |variacao 24h| >= 10%
 MOV_DESDE_ALERTA_PCT = 15.0     # alerta se o preco andou >= 15% desde o ultimo preco alertado
-# (d) sinal de entrada (substitui a rotina "Sinal de entrada DOG")
+# (d) sinal de entrada / invalidacao
 SUPORTES = [("suporte_1", 0.00090, 0.00092), ("suporte_2", 0.00083, 0.00085), ("suporte_3", 0.00069, 0.00071)]
 RESISTENCIAS = [0.00101, 0.00106, 0.00110, 0.00120]
 ROMPIMENTO = 0.00101            # fechamento diario Kraken acima disto + volume > VOL_LIMITE_USD

@@ -1,201 +1,140 @@
-# DOG Alerta (gratis)
+# DOG Alerta
 
-Monitor simples da rune **DOG•GO•TO•THE•MOON** (ID `840000:3` no Bitcoin).
-**Nao e Dogecoin.** Usa so Python padrao e APIs publicas gratis. Sem chaves pagas.
+A small, free monitor for the Bitcoin rune **DOG•GO•TO•THE•MOON** (rune ID `840000:3`).
 
-O script verifica 5 coisas a cada rodada:
+**This is not Dogecoin.**
 
-| # | Gatilho | Quando alerta |
-|---|---|---|
-| a | Volume | Volume 24h > **US$ 1.500.000** (no maximo 1 e-mail a cada 24h) |
-| b | Baleias | Carteira da lista envia **>= 50.000.000 DOG** para outra da lista |
-| c | Preco | Variacao 24h de **±10%**, ou **15%** desde o ultimo preco alertado |
-| d | Entrada | Sinal de **ENTRADA** ou **INVALIDACAO** (veja abaixo) |
-| e | On-chain (opcional) | Fatia do top 10 muda **>= 1 ponto percentual** (espo.sh) |
+It uses only the Python standard library and public, key-free APIs. It never places orders and stores no paid API keys in the repository.
 
-Quando algum dispara, o script:
+This is a personal study project. The entry/invalidation rules are fixed thresholds, **not** investment advice.
 
-1. Imprime o alerta bem claro no log do Actions
-2. Faz o job **falhar de proposito** (`exit 1`) — o GitHub manda e-mail para o dono do repo
-3. Se voce configurou, tambem manda no Telegram ou Discord
+## Why the GitHub Action often shows as failed
 
-## Sinal de entrada (substitui a rotina "Sinal de entrada DOG")
+A red X on a `dog-alerta` run is often **intentional**, not a bug.
 
-- **Suportes:** 0,00092–0,00090 → depois 0,00085–0,00083 → depois 0,00070 (o script usa 0,00069–0,00071)
-- **Resistencias (alvos):** 0,00101 · 0,00106 · 0,00110 · 0,00120
-- **ENTRADA (suporte):** preco dentro de uma zona de suporte **e** BTC 24h >= **-2%** (CoinGecko)
-- **ENTRADA (rompimento):** vela **diaria fechada** da Kraken DOGUSD acima de **0,00101**
-  **e** volume 24h > **US$ 1,5 milhao**
-- **INVALIDACAO:** vela diaria fechada da Kraken DOGUSD abaixo de **0,00088**
-  (usa a ultima vela FECHADA de `OHLC interval=1440`; a vela diaria fecha 00:00 UTC = 21:00 em UTC-3)
+When at least one trigger fires, `dog_alerta.py` prints the reasons, writes them to the job summary, and exits with code `1`. The workflow then **fails the job on purpose** so GitHub will email the repository owner. That email is the main alert channel (Telegram and Discord are optional extras).
 
-Para nao repetir:
-- A mesma zona nao alerta de novo em menos de **24h**, e so volta a valer depois que o preco
-  **sair da zona com folga de 1%** e voltar
-- Rompimento alerta 1x por vela diaria; invalidacao alerta 1x e so de novo depois de um
-  fechamento acima de 0,00088
-- O `state.json` ja vem com o sinal de **13/10** (faixa 0,00090–0,00094) marcado como enviado,
-  entao a zona 0,00090–0,00092 **nao** alerta agora; so depois que o preco sair e voltar
+- Exit code `1` + a “DOG ALERTA” summary = a signal was found.
+- Exit code `0` = no alert; everything was calm.
+- Any other exit code (a crash) is treated as a **warning**, not as an alert, and does not fail the job the same way.
 
-## Movimento de preco
+If you fork this project, do not “fix” the failure until you have read the log: you may be deleting the notification mechanism.
 
-- Alerta se a variacao 24h passar de **±10%** (1x a cada 24h para cada lado)
-- Alerta se o preco andar **15%** (para cima ou para baixo) desde o **ultimo preco alertado**.
-  Comeca em **US$ 0,00090873** (ultimo alerta da rotina antiga, 18/10). A cada alerta a referencia
-  vira o preco novo
+## What it checks
 
-## On-chain leve (opcional)
+Each run evaluates six groups of rules:
 
-Le `https://espo.sh/rune/840000:3` (pagina HTML publica, sem chave) e pega o numero de
-**holders** e a soma do **top 10** em % do supply. So mostra no log e alerta se a fatia do
-top 10 mudar 1 ponto percentual ou mais. **E leitura de pagina HTML**: se o site mudar o layout,
-o script so imprime um aviso e segue (nao quebra). Para desligar, adicione no workflow
-`ONCHAIN: "0"` nas variaveis de ambiente.
+| # | Trigger | Fires when |
+| --- | --- | --- |
+| a | Volume | 24h volume is **> US$ 1,500,000** (at most one volume email every 24 hours while it stays above the limit) |
+| b | Large transfers | A wallet on the watch list sends **≥ 50,000,000 DOG** to another wallet on the list |
+| c | Price | 24h change of **±10%**, or a **15%** move since the last alerted price |
+| d | Entry / invalidation | See the rules below |
+| e | Light on-chain (optional) | The top-10 holders’ share of supply changes by **≥ 1 percentage point** (from [espo.sh](https://espo.sh/rune/840000:3)) |
+| f | “Convicted” and dormant wallets | A watched wallet’s DOG balance changes by **≥ 5%** or **≥ 5 million DOG**, or a dormant wallet moves; if **3 or more** convicted wallets increase within 24h, it also raises **group accumulation** |
 
-## 1. Criar conta e repositorio no GitHub
+The watch lists live in `wallets.json` (top holders, a separate convicted/dormant list, and known exchange-deposit addresses). Labels are public-market notes, not statements about ownership.
 
-1. Acesse https://github.com e crie uma conta (gratis)
-2. Clique em **New repository**
-3. Nome sugerido: `dog-alerta`
-4. Deixe **Public** (Actions gratis tem cota generosa) e **Create repository**
+### Entry and invalidation (group d)
 
-## 2. Subir os arquivos pelo site (sem Git)
+Support zones (price must be inside the zone):
 
-No repo vazio, clique em **Add file → Upload files** e envie exatamente estes arquivos
-(mantenha a pasta `.github/workflows/`):
+- 0.00090–0.00092
+- 0.00083–0.00085
+- 0.00069–0.00071
 
-```
-dog_alerta.py
-wallets.json
-state.json
-README.md
-.github/workflows/dog-alerta.yml
-```
+Resistance / targets: 0.00101, 0.00106, 0.00110, 0.00120
 
-No site: para criar a pasta, no nome do arquivo digite `.github/workflows/dog-alerta.yml`
-e cole o conteudo. Clique em **Commit changes**.
+- **Entry (support):** price is inside a support zone **and** Bitcoin’s 24h change is **≥ −2%** (CoinGecko). The alert also prints a stop: a daily close **3% below the bottom of that zone**.
+- **Entry (breakout):** a **closed** Kraken DOGUSD daily candle above **0.00101** **and** 24h volume **> US$ 1.5 million**.
+- **Invalidation:** a closed Kraken DOGUSD daily candle below **0.00088**.
 
-## 3. Ligar o Actions
+Daily candles come from Kraken `OHLC` with `interval=1440`. The daily candle closes at **00:00 UTC** (21:00 UTC−3).
 
-1. Aba **Actions** do repo → se pedir, clique em **I understand my workflows, go ahead and enable them**
-2. Em **Settings → Actions → General**, marque **Allow all actions** e **Read and write permissions**
-   (preciso de write para o workflow gravar o `state.json` e nao repetir o mesmo alerta)
+To avoid repeats:
 
-## 4. Rodar na mao (teste)
+- The same support zone will not alert again for **24 hours**, and it only becomes eligible after price has left the zone by a **1%** margin and later returned.
+- A breakout alerts once per daily candle. Invalidation alerts once, and only again after a close back at or above 0.00088.
 
-1. Aba **Actions** → workflow **dog-alerta** → **Run workflow** → **Run workflow**
-2. Abra o job e veja o log: volume, as 10 carteiras, preco, sinal de entrada e on-chain
+## How an alert is delivered
 
-A cada ~30 min o cron tambem dispara sozinho. **O cron do GitHub atrasa** com
-frequencia (minutos a horas) — e normal.
+| Channel | When |
+| --- | --- |
+| Actions log and job summary | Always, when a trigger fires |
+| GitHub email | Automatic, because the job is failed on purpose (see above). Keep Actions notifications enabled on your GitHub user |
+| Telegram (optional) | Secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` |
+| Discord (optional) | Secret `DISCORD_WEBHOOK_URL` |
 
-## 5. Como o alerta chega
+Already-alerted transfers are stored in `state.json` and are not repeated. The workflow commits an updated `state.json` by itself.
 
-| Canal | Como |
-|---|---|
-| Log do Actions | Sempre |
-| E-mail do GitHub | Automatico quando o job falha. Em github.com → Settings → Notifications → Actions, deixe ligado para o seu usuario |
-| Telegram (opcional) | Secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` |
-| Discord (opcional) | Secret `DISCORD_WEBHOOK_URL` |
+## How to run
 
-O mesmo volume so gera um e-mail novo a cada 24h (enquanto continuar acima do limite).
-Transferencias ja alertadas ficam no `state.json` e nao repetem.
+### On GitHub Actions (intended use)
 
-## 6. Telegram (opcional)
+1. Fork or copy this repository (it can stay **public**).
+2. In **Settings → Actions → General**, allow Actions and grant **Read and write** permissions (needed so the workflow can update `state.json`).
+3. Open the **Actions** tab → **dog-alerta** → **Run workflow**.
 
-1. No Telegram, fale com [@BotFather](https://t.me/BotFather) → `/newbot` → copie o token
-2. Mande qualquer msg para o seu bot; descubra o chat_id em
-   `https://api.telegram.org/botTOKEN/getUpdates` (campo `chat.id`)
-3. No repo: **Settings → Secrets and variables → Actions → New repository secret**
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
+The cron job is scheduled every 30 minutes. GitHub cron often runs late (minutes to hours). That is normal.
 
-Para Discord: crie um webhook no canal e salve como `DISCORD_WEBHOOK_URL`.
-**Nunca cole tokens no codigo nem no README.**
-
-## 7. Intervalo e limites de taxa
-
-- Cron recomendado: **a cada 30 minutos** (ja vem assim)
-- Entre cada chamada HTTP o script espera ~1,5 s
-- Sao ~10 carteiras + CoinGecko + Kraken + espo.sh ≈ 13–25 requests por rodada
-- Free tiers: CoinGecko ~10–30/min, mempool.space e ordinals.com sao publicos
-  (podem falhar de vez em quando; o script tenta de novo)
-
-Se o job cair por rate limit, rode de novo depois ou aumente o intervalo no YAML
-(`cron: "0 * * * *"` = 1x por hora).
-
-## 8. Endpoints usados (todos gratis / sem chave)
-
-| Uso | URL |
-|---|---|
-| Preco, volume, 24h do DOG e do BTC | `https://api.coingecko.com/api/v3/simple/price?ids=dog-go-to-the-moon-rune,bitcoin&vs_currencies=usd&include_24hr_vol=true&include_24hr_change=true` |
-| Preco/volume (fallback) | `https://api.kraken.com/0/public/Ticker?pair=DOGUSD` |
-| Velas diarias (entrada/invalidacao) | `https://api.kraken.com/0/public/OHLC?pair=DOGUSD&interval=1440` |
-| Holders e top 10 (opcional) | `https://espo.sh/rune/840000:3` |
-| Txs recentes | `https://mempool.space/api/address/{endereco}/txs` |
-| Confirma DOG no UTXO | `https://ordinals.com/r/utxo/{txid}:{vout}` (header `Accept: application/json`) |
-
-## 9. Limitacoes (importante)
-
-- A lista de carteiras e **manual** (`wallets.json`). Quem nao esta nela nao e monitorado
-- Transferencia via **carteira intermediaria** (A → X → B) pode passar despercebida
-- So olha as ~50 txs mais recentes de cada endereco (API do mempool.space)
-- Quantidade de DOG vem do runestone (`OP_RETURN`); se for ambiguo, confirma no ordinals.com
-  (pode falhar / atrasar)
-- Kraken cobre so a corretora — use CoinGecko como fonte principal
-- Cron do GitHub **atrasa**; nao e um monitor em tempo real de milissegundos
-- O sinal de entrada e uma regra fixa, **nao e recomendacao de investimento**
-- Se o CoinGecko falhar, o BTC 24h fica sem dado e a entrada por suporte **nao** dispara
-  (o rompimento e a invalidacao continuam, pois vem da Kraken)
-- espo.sh e leitura de HTML: pode quebrar se o site mudar (o script so pula)
-
-## 10. Atualizar as carteiras
-
-Edite `wallets.json` no site do GitHub (botao lapis):
-
-```json
-{
-  "nota": "Top holders. Edite a vontade.",
-  "wallets": [
-    {"address": "bc1p....", "label": "#1"},
-    {"address": "bc1p....", "label": "carteira-exemplo"}
-  ]
-}
-```
-
-Salve (Commit). Na proxima execucao o script ja usa a lista nova.
-O endereco `bc1p50n9sksy5gwe6fgrxxsqfcp6nds...hpp9k` ja esta incluido.
-
-Extra: se quiser alertar tambem saidas grandes (>= 50M DOG) para **qualquer** destino
-(nao so as da lista), no workflow adicione a variavel de ambiente `CHECK_ALL_OUTPUTS: "1"`.
-
-## Mudar os limites
-
-Todos os numeros ficam no topo do `dog_alerta.py` (ex.: `MOV_24H_PCT`, `SUPORTES`,
-`RESISTENCIAS`, `ROMPIMENTO`, `INVALIDACAO`, `BTC_MIN_24H`). Edite e faca commit.
-
-## Rodar no computador (opcional)
+### On your computer
 
 ```bash
 python3 dog_alerta.py
 ```
 
-Nao precisa instalar nada. Codigo de saida `1` = houve alerta; `0` = tudo calmo.
+No packages to install. Exit code `1` means an alert was raised; `0` means no alert.
 
----
-Projeto de estudo. Nenhuma conta de usuario real foi usada na montagem deste repo.
+### Optional Telegram / Discord
 
-## (f) Carteiras convictas e dormentes (novo)
+In **Settings → Secrets and variables → Actions**, add `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and/or `DISCORD_WEBHOOK_URL`. **Never paste tokens into the code or the README.**
 
-Lista separada do top 10, em `wallets.json`:
+### Optional environment variables (workflow)
 
-- **convictas**: 4 carteiras que seguram DOG ha muito tempo (A, B, C, D). Saldo inicial anotado em 24/10/2026 12:26 BRT (ordinals.com).
-- **dormentes**: top #7 e #10, paradas ha muito tempo. Qualquer movimento de DOG gera o alerta **DESPERTOU**.
-- **corretoras**: deposito de corretora conhecido e o top #1. Se uma saida for para eles, o alerta diz *"provavel envio para corretora (pressao de venda)"*.
+- `ONCHAIN=0` — skip the espo.sh page scrape.
+- `CHECK_ALL_OUTPUTS=1` — also alert when a watched wallet sends ≥ 50 million DOG to **any** destination, not only to other wallets on the list.
 
-A cada rodada o script le o saldo de DOG de cada uma (pagina do ordinals.com, 6 pedidos so). Alerta quando o saldo muda **5% ou mais** ou **5 milhoes de DOG ou mais** em relacao ao ultimo valor alertado:
+## Updating the watch list
 
-- **COMPRA (aumentou)** ou **VENDA/SAIDA (diminuiu)**, com link do mempool.space.
-- Se **3 ou mais** convictas aumentarem em 24h: **ACUMULACAO EM GRUPO**.
+Edit `wallets.json` and commit. The next run uses the new list.
 
-O ultimo valor alertado fica em `state.json` (chave `convictas`). Para adicionar uma carteira, coloque na lista `convictas` do `wallets.json` com `dog_base`.
+The file has four groups: `wallets` (top holders), `convictas`, `dormentes`, and `corretoras` (known exchange-deposit addresses, used to tag outbound transfers). Counts change when the list is edited; look at the file itself for the current set.
+
+## Changing the thresholds
+
+All numeric limits live at the top of `dog_alerta.py` (for example `VOL_LIMITE_USD`, `DOG_LIMITE`, `MOV_24H_PCT`, `SUPORTES`, `RESISTENCIAS`, `ROMPIMENTO`, `INVALIDACAO`, `BTC_MIN_24H`, `STOP_ZONA`). Edit and commit.
+
+## Tech
+
+- Python 3, standard library only
+- GitHub Actions (`ubuntu-latest`, cron `*/30 * * * *`, plus manual `workflow_dispatch`)
+- About 1.5 seconds between HTTP calls, typically around 13–25 requests per run (more if the convicted/dormant lists are long)
+- Public APIs (no keys):
+
+| Use | Source |
+| --- | --- |
+| DOG and BTC price, 24h volume and change | CoinGecko Simple Price |
+| Price / volume fallback | Kraken `DOGUSD` ticker |
+| Daily candles (entry / invalidation) | Kraken OHLC, interval 1440 |
+| Holders and top-10 share (optional) | HTML page at espo.sh (layout changes are skipped, not fatal) |
+| Recent transactions | mempool.space address API |
+| Confirm DOG on a UTXO when needed | ordinals.com (`Accept: application/json`) |
+| Convicted / dormant balances | ordinals.com HTML pages |
+
+Free tiers (CoinGecko, mempool.space, ordinals.com) can rate-limit or fail occasionally. The script retries and continues when it can.
+
+## Limits (please read)
+
+- The wallet list is **manual**. Addresses not in `wallets.json` are not monitored.
+- A transfer through an intermediate wallet (A → X → B) can be missed.
+- Only the most recent transactions returned by mempool.space (about 50 per address) are inspected, and only in a recent time window.
+- DOG amounts come from the runestone (`OP_RETURN`); if that is ambiguous, the script may confirm on ordinals.com (which can fail or lag).
+- Kraken covers one venue; CoinGecko is the primary market source.
+- GitHub cron is **not** a millisecond-level real-time monitor.
+- If CoinGecko fails, Bitcoin’s 24h change is missing and a **support entry does not fire**. Breakout and invalidation still use Kraken.
+- espo.sh is an HTML scrape and can break if the site changes; the script then skips that check.
+- Entry rules are fixed numbers. They are not a recommendation to buy or sell.
+
+## License
+
+No license file is included in the repository today. Treat the code as a public study example until a license is added.
