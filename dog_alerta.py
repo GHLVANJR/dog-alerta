@@ -17,20 +17,28 @@ PAUSA = 1.5                     # segundos entre chamadas (gentil com os limites
 MOV_24H_PCT = 10.0              # alerta se |variacao 24h| >= 10%
 MOV_DESDE_ALERTA_PCT = 15.0     # alerta se o preco andou >= 15% desde o ultimo preco alertado
 # (d) sinal de entrada / invalidacao
-SUPORTES = [("suporte_1", 0.00090, 0.00092), ("suporte_2", 0.00083, 0.00085), ("suporte_3", 0.00069, 0.00071)]
+# Zonas redesenhadas em 06/12/2026 a partir do OHLC diario publico Kraken DOGUSD
+# (528 velas, 27/06/2025 a 06/12/2026, coletadas 06/12/2026 09:21 UTC-3).
+# Stop de cada entrada = fundo da zona * (1 - STOP_ZONA) = 3% abaixo do low.
+# Z1 stop 0.00057230 | Z2 stop 0.00054116 | Z3 stop 0.00050828.
+SUPORTES = [("suporte_1", 0.00059000, 0.00060500), ("suporte_2", 0.00055790, 0.00058200), ("suporte_3", 0.00052400, 0.00055000)]
 RESISTENCIAS = [0.00101, 0.00106, 0.00110, 0.00120]
-ROMPIMENTO = 0.00101            # fechamento diario Kraken acima disto + volume > VOL_LIMITE_USD
-INVALIDACAO = 0.00088           # fechamento diario Kraken abaixo disto
+ROMPIMENTO = 0.00064900         # fechamento diario Kraken acima disto + volume > VOL_LIMITE_USD
+INVALIDACAO = 0.00052400        # fechamento diario abaixo do minimo da serie Kraken (05/12/2026)
 BTC_MIN_24H = -2.0              # entrada em suporte so se BTC 24h >= -2%
 STOP_ZONA = 0.03               # stop de cada entrada: fechamento diario 3% abaixo do fundo da zona
 REARMA_MARGEM = 0.01            # zona so rearma depois que o preco sai 1% para fora dela
 REALERTA_ZONA_HORAS = 24
+SEM_PRECO_MAX = 6               # checagens seguidas sem CoinGecko nem Kraken -> alerta (e-mail)
+LOOKBACK_PADRAO = 8 * 3600      # se ainda nao ha ultimo_run, olha as ultimas 8 h
+LOOKBACK_MAX = 26 * 3600        # teto (~maior atraso observado do cron do GitHub)
 # (e) on-chain leve (opcional; desligue com ONCHAIN=0)
 TOP10_MUDANCA_PP = 1.0          # alerta se a fatia do top 10 mudar >= 1 ponto percentual
 CG = ("https://api.coingecko.com/api/v3/simple/price?ids=dog-go-to-the-moon-rune,bitcoin"
       "&vs_currencies=usd&include_24hr_vol=true&include_24hr_change=true")
 KRAKEN = "https://api.kraken.com/0/public/Ticker?pair=DOGUSD"
-KRAKEN_OHLC = "https://api.kraken.com/0/public/OHLC?pair=DOGUSD&interval={}"
+KRAKEN_OHLC = "https://api.kraken.com/0/public/OHLC?pair={}&interval={}"
+KRAKEN_BTC_OHLC = "XBTUSD"
 ESPO = "https://espo.sh/rune/840000:3"
 MEMPOOL = "https://mempool.space/api/address/{}/txs"
 ORD = "https://ordinals.com/r/utxo/{}:{}"
@@ -103,12 +111,32 @@ def publicar_github(alertas, erros):
             f.write(f"alertas={len(alertas)}\n")
 
 
-def kraken_ohlc(intervalo):
-    d = get(KRAKEN_OHLC.format(intervalo))
+def kraken_ohlc(intervalo, par="DOGUSD"):
+    d = get(KRAKEN_OHLC.format(par, intervalo))
     try:
         return [c for k, c in d["result"].items() if k != "last"][0]
     except Exception:
         return None
+
+
+def desde_ultimo_run(state):
+    """Inicio da janela desde a ultima checagem, com teto para nao reabrir toques velhos."""
+    agora = int(time.time())
+    u = state.get("ultimo_run")
+    if not u:
+        return agora - LOOKBACK_PADRAO
+    return max(int(u), agora - LOOKBACK_MAX)
+
+
+def extrema_desde(par, desde):
+    """Maxima e minima (vela aberta inclusa) nas velas 15m, ou 1h se 15m falhar."""
+    for intervalo in (15, 60):
+        velas = kraken_ohlc(intervalo, par) or []
+        pts = [c for c in velas if int(c[0]) >= desde]
+        if pts:
+            return (max(float(c[2]) for c in pts), min(float(c[3]) for c in pts),
+                    len(pts), intervalo)
+    return None, None, 0, None
 
 
 def mercado():
@@ -132,10 +160,36 @@ def mercado():
             m["chg24"] = (m["preco"] / float(h[-25][4]) - 1) * 100
     except Exception:
         pass
+    # BTC 24h no fallback (sem isto o sinal de entrada em suporte fica mudo)
+    if m.get("btc24") is None:
+        try:
+            hb = kraken_ohlc(60, KRAKEN_BTC_OHLC)
+            if hb and len(hb) > 25:
+                m["btc24"] = (float(hb[-1][4]) / float(hb[-25][4]) - 1) * 100
+                print(f"  BTC 24h via Kraken {KRAKEN_BTC_OHLC}: {m['btc24']:+.2f}%")
+        except Exception:
+            pass
     return m
 
 
+def checar_fonte_preco(m, state, alertas):
+    """Se CoinGecko e Kraken falharem varias vezes seguidas, avisa (exit 1) em vez de ficar verde em silencio."""
+    if m.get("preco") is not None:
+        state["sem_preco"] = 0
+        return
+    n = int(state.get("sem_preco") or 0) + 1
+    state["sem_preco"] = n
+    print(f"  sem fonte de preco ({n}/{SEM_PRECO_MAX} checagens seguidas)")
+    if n >= SEM_PRECO_MAX:
+        alertas.append(
+            f"FONTE DE PRECO: CoinGecko e Kraken falharam em {n} checagens seguidas. "
+            "Os alertas de preco/entrada podem estar parados. Veja os avisos no log."
+        )
+        state["sem_preco"] = 0  # nao disparar de novo em toda checagem seguinte
+
+
 def checar_volume(m, state, alertas):
+    checar_fonte_preco(m, state, alertas)
     vol, preco, fonte = m["vol"], m["preco"], m["fonte"]
     if vol is None:
         print("  ERRO: nao foi possivel obter o volume (CoinGecko e Kraken falharam)")
@@ -189,28 +243,43 @@ def checar_entrada(m, state, alertas):
     se = state.setdefault("entrada", {})
     zonas = se.setdefault("zonas", {})
     agora = int(time.time())
+    # Toques na zona desde a ultima checagem (o cron do GitHub atrasa horas): velas 15m/1h.
+    desde = desde_ultimo_run(state)
+    hi_j, lo_j, n_j, iv_j = extrema_desde("DOGUSD", desde)
+    if hi_j is not None:
+        print(f"  Janela desde {time.strftime('%d/%m %H:%M', time.gmtime(desde))} UTC: "
+              f"max US$ {hi_j:.8f} / min US$ {lo_j:.8f} ({n_j} velas {iv_j}m Kraken)")
+    else:
+        print("  (sem velas 15m/1h Kraken na janela; so o preco atual)")
+
     if p is not None:
         print(f"  Preco US$ {p:.8f} | BTC 24h {btc if btc is None else round(btc, 2)}% (minimo {BTC_MIN_24H}%)")
         for nome, lo, hi in SUPORTES:
             z = zonas.setdefault(nome, {"armada": True, "ultimo_alerta": 0})
             dentro = lo <= p <= hi
+            toque = (hi_j is not None and lo_j <= hi and hi_j >= lo)
             if not dentro and (p < lo * (1 - REARMA_MARGEM) or p > hi * (1 + REARMA_MARGEM)):
                 z["armada"] = True  # saiu da zona com folga -> pode alertar de novo na volta
-            if not dentro:
+            if not (dentro or toque):
                 continue
-            faixa = f"{lo:.5f}-{hi:.5f}"
+            faixa = f"{lo:.8f}-{hi:.8f}"
+            origem = "preco atual" if dentro else (
+                f"toque nas velas {iv_j}m desde a ultima checagem (min {lo_j:.8f} / max {hi_j:.8f})"
+            )
             if not z["armada"] or agora - z["ultimo_alerta"] < REALERTA_ZONA_HORAS * 3600:
-                print(f"  dentro da zona {faixa}, mas ja sinalizada (espera sair da zona e 24h)")
+                print(f"  {origem} na zona {faixa}, mas ja sinalizada (espera sair da zona e 24h)")
             elif btc is None:
-                print(f"  dentro da zona {faixa}, mas sem BTC 24h (CoinGecko) -> sem sinal")
+                print(f"  {origem} na zona {faixa}, mas sem BTC 24h -> sem sinal")
             elif btc < BTC_MIN_24H:
-                print(f"  dentro da zona {faixa}, mas BTC 24h {btc:.2f}% < {BTC_MIN_24H}% -> sem sinal")
+                print(f"  {origem} na zona {faixa}, mas BTC 24h {btc:.2f}% < {BTC_MIN_24H}% -> sem sinal")
             else:
-                alertas.append(f"ENTRADA DOG: preco US$ {p:.8f} na zona de suporte {faixa} e BTC 24h "
-                               f"{btc:+.2f}%. Alvos: {alvos(p)}. Stop: fechamento diario < {lo * (1 - STOP_ZONA):.6f}")
+                alertas.append(
+                    f"ENTRADA DOG: {origem} na zona de suporte {faixa} (agora US$ {p:.8f}) e BTC 24h "
+                    f"{btc:+.2f}%. Alvos: {alvos(p)}. Stop: fechamento diario < {lo * (1 - STOP_ZONA):.8f}"
+                )
                 z.update(armada=False, ultimo_alerta=agora)
     else:
-        print("  sem preco atual, so checando fechamento diario")
+        print("  sem preco atual, so checando fechamento diario e toques nas velas")
 
     velas = kraken_ohlc(1440)
     if not velas or len(velas) < 2:
@@ -219,18 +288,18 @@ def checar_entrada(m, state, alertas):
     v = velas[-2]  # ultima vela FECHADA (a ultima da lista ainda esta aberta)
     t, fech = int(v[0]), float(v[4])
     dia = time.strftime("%Y-%m-%d", time.gmtime(t))
-    print(f"  Kraken DOGUSD fechamento diario {dia} (UTC): US$ {fech:.6f}")
+    print(f"  Kraken DOGUSD fechamento diario {dia} (UTC): US$ {fech:.8f}")
     vol = m["vol"]
     if fech > ROMPIMENTO and se.get("rompimento_vela") != t:
         if vol is not None and vol > VOL_LIMITE_USD:
-            alertas.append(f"ENTRADA DOG (rompimento): fechamento diario Kraken {dia} US$ {fech:.6f} > "
-                           f"{ROMPIMENTO:.5f} com volume 24h US$ {vol:,.0f}. Proximos alvos: {alvos(fech)}")
+            alertas.append(f"ENTRADA DOG (rompimento): fechamento diario Kraken {dia} US$ {fech:.8f} > "
+                           f"{ROMPIMENTO:.8f} com volume 24h US$ {vol:,.0f}. Proximos alvos: {alvos(fech)}")
             se["rompimento_vela"] = t
         else:
-            print(f"  fechou acima de {ROMPIMENTO:.5f}, mas volume 24h abaixo de US$ {VOL_LIMITE_USD:,}")
+            print(f"  fechou acima de {ROMPIMENTO:.8f}, mas volume 24h abaixo de US$ {VOL_LIMITE_USD:,}")
     abaixo = fech < INVALIDACAO
     if abaixo and not se.get("invalidado"):
-        alertas.append(f"INVALIDACAO DOG: fechamento diario Kraken {dia} US$ {fech:.6f} < {INVALIDACAO:.5f}")
+        alertas.append(f"INVALIDACAO DOG: fechamento diario Kraken {dia} US$ {fech:.8f} < {INVALIDACAO:.8f}")
         se["invalidacao_vela"] = t
     se["invalidado"] = abaixo  # so alerta de novo depois de um fechamento >= INVALIDACAO
 
@@ -511,6 +580,7 @@ def main():
     etapa("== (e) On-chain leve (espo.sh, opcional) ==", lambda: checar_onchain(state, alertas))
     etapa("== (f) Carteiras convictas e dormentes ==", lambda: checar_convictas(cfg, state, alertas))
 
+    state["ultimo_run"] = int(time.time())
     if json.dumps(state, sort_keys=True) != antes:
         with open(STATE, "w") as f:
             json.dump(state, f, indent=1, sort_keys=True)
@@ -529,4 +599,8 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     except Exception:
         pass
-    main()
+    try:
+        main()
+    except Exception as e:
+        print(f"ERRO (nao e alerta): {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(2)

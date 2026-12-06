@@ -137,9 +137,7 @@
   }
  },
  "entrada": {
-  "invalidacao_vela": 1793836800,
-  "invalidado": true,
-  "nota": "semente: sinal 13/10 16:33 BRT faixa 0.00090-0.00094 ja enviado; suporte_1 so rearma quando o preco sair da zona",
+  "invalidado": false,
   "zonas": {
    "suporte_1": {
     "armada": true,
