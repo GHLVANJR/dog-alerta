@@ -1,8 +1,10 @@
 {
- "alerted": [],
+ "alerted": [
+  "ad0990968b84b3ea91f9b2cf37beb73854843b33b1bef9bf72c0ebb789dda1f7:1"
+ ],
  "convictas": {
   "bc1p07jk6qndmt84cqkdqjmtmttnveds0rdhquy2dq6vz087pvl7vzwqul48zv": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 59928290.17836,
    "ultimo": 59928290.17836
   },
@@ -13,47 +15,47 @@
   },
   "bc1p4pkr90vrqspmfddplde05v55gelkvcjwhsu93c9m5zu9gwwvgz0qap0vkn": {
    "aumento_em": 1796324170,
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 111,
    "ref": 631236902.82,
    "ultimo": 631236902.82
   },
   "bc1p5qpcdw4xpql54f0hfuxukgqe9g0ln0mppxgw8tqh2jvd8rccs3ase2zdj8": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 8,
    "ref": 310000000.0,
    "ultimo": 310000000.0
   },
   "bc1p5s304rghaw9uv66ewva26qvsw8gt4ydwl5yxa7knkkl5k4v492vs8yykdm": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 487039940,
    "ultimo": 487039939.5447
   },
   "bc1p6ag3mn7x38tgvefqxs89zwun4jccpdf7s690ly0ktn5nzhadggqqm5xva7": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 41,
    "ref": 406049743.99396,
    "ultimo": 406049743.99396
   },
   "bc1p7e8tuawg9j0x7pz7zw77rrls5sulsnmctne5gurfzgv5fhzc48jqxfn232": {
    "aumento_em": 1794638928,
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 245,
    "ref": 164559882.83174,
    "ultimo": 164559882.83174
   },
   "bc1p860arhrgd9095yr6zdfsd5clm73gcl3t88mswusew4jvat7exqmshf0nd7": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 4249333.31391,
    "ultimo": 4249333.31391
   },
   "bc1p92r0n775g4vw55e6uynqc2mljy7awrvgnpus7y0us48fxkwp4sxqskehsn": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 5839212,
    "ultimo": 5839212.18352
   },
   "bc1p9n0tusyf7892lfv68vcu8zhvjtcsd2r87w5my88qe5qyeetfcdlq2q65ng": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 14,
    "ref": 154079884.89728,
    "ultimo": 154079884.89728
@@ -69,63 +71,63 @@
    "ultimo": 15897272.23131
   },
   "bc1pm5df6dehqjh8z8gap8vj8herg6ul3yg4u6df7n6ptxa5s40cxfaqk2nvjj": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 1048806,
    "ultimo": 1048805.80481
   },
   "bc1pneum26aq4jjtw8p72gsf0k34qvjfmlucjpa2kx70s6ppuh0dpkgs78ndd5": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 4696823.81581,
    "ultimo": 4696823.81581
   },
   "bc1pqc2zn2nakq255dy6swjkts54ktfm35cjv2x7266n53tn8lvntfjsjpsuds": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 34,
    "ref": 319952000.0,
    "ultimo": 319952000.0
   },
   "bc1ps23x8v4surl8e3rp9hhl6zdtf7823t8a27gs8kkxw8dzdte5pjrqy7dhps": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 197326.2032,
    "ultimo": 197326.2032
   },
   "bc1ps8qkmxtjj44fu83cval8qp8kdur2yvddpdvec4rjfczvaca09wksq872q6": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ref": 0.0,
    "ultimo": 0.0
   },
   "bc1ptfgl99df6xtkg6e407d4hylslt32hw0vgk3zwa7n9urlktdwaukqpndgwq": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 26,
    "ref": 115040538.84109,
    "ultimo": 115040538.84109
   },
   "bc1ptuuga5dww30s5vw5sugx6x5y5svvsw2wghenw8hgn72tffxs3sqqwnt3zv": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 17,
    "ref": 138371557.62,
    "ultimo": 138371557.62
   },
   "bc1pykww7r44ts0t4c5fwlngcdvf26cq36eg3t2h0yct3cpptmn7tuxqfraj2s": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 2,
    "ref": 111032781.27567,
    "ultimo": 111032781.27567
   },
   "bc1pzfc47vp69p88wj7fx3a0n30hxhhvkfck3zz63eg53n8ur9wxrstssed4f0": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 5,
    "ref": 200692046.89979,
    "ultimo": 200692046.89979
   },
   "bc1pzsygr05uzgtnyfg7a3j0ehjpuph5gaadvjx4gsry52knsvhhz7cqu4fal9": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 104,
    "ref": 1135469082.3351,
    "ultimo": 1135469082.3351
   },
   "bc1q42dv46c779lz3m87hen7u3wtvfmquewgaeus30": {
-   "checado_em": 1796611787,
+   "checado_em": 1796648471,
    "ntx": 257,
    "ref": 116727511.14754,
    "ultimo": 116727511.14754
@@ -140,8 +142,8 @@
   "invalidado": false,
   "zonas": {
    "suporte_1": {
-    "armada": true,
-    "ultimo_alerta": 1796560260
+    "armada": false,
+    "ultimo_alerta": 1796648471
    },
    "suporte_2": {
     "armada": true,
@@ -167,18 +169,6 @@
  },
  "seen": {
   "3G7gSaxPY7BhbEASd2pnZY5cg7uEQMQvd8": [
-   "fe01a5db8866725004c9491882f935c14a8670ec0771b8a6e0b11a3d79d1c604",
-   "e9d67ab7cf6637bfa3f2eb63c0cd40f00546a82b91cd99c913ea485ffc62d09c",
-   "9856d19342322ff43178cb72ab4af8519fc20a8d48a56672f111a31e53802eb4",
-   "43755ff992e7be4cb3eabe88d258feef269197a4580200bc1e517d4431bf8c10",
-   "80dccabdbfa60de1f03aa1e2af73fdf3600a48f4b2717d703ce770bd82fcbe6a",
-   "c5fd35bfa658e31b20dfc6c54fb6dbb591c45d94c013c40f0026c4d98234adab",
-   "5fa54c9fd31fc21ab3007265ab9cf555d3a82b8ff5a5ab057a2acff6ce9ff05c",
-   "9afbb6695dd0b156afabba6d8e16cd88a10ff089ebbcd640b29e6b5fe24106e1",
-   "d78fe675f588560bf51dd2df15c54f505a906ac96e7dc675cd911d3d07718cf6",
-   "e85e02257b698e26f628e5c7ac92910286af0d8a7fef0c33bdd23f25df7f3c73",
-   "db35cf4e5e1f8e33eb35c2c6208fe18fe5028e3f5c62fadeeca82ee457fbe341",
-   "bd3636d911a76e25c9a72464ec0da19c5a85d0240e2a2656e7676114cf590280",
    "55c17568872c03b0e825d0b3f907df6d8d0f8dc2d25d47278a6314256f74598d",
    "88c115b7394b802cca94f015a9268830a68e1bcf164134f1dff86de924c5ae44",
    "cfbf81c7ac13f4dc0fe91a491141621f89d0186e7f44899434d2d0ec72085ef8",
@@ -266,7 +256,19 @@
    "70184340b0a8b96d8c14e77e10df4f55d515372491f31d0b0bcdc133c6a2ce7e",
    "03cc0703bc1ec4868e24deff69447149b822a1e735d311c77f2a63021721eea3",
    "0b9886edb357c830421a4b871b79e8ce4e6d452e6af2560fedfa7373ed94b681",
-   "539130a67d28b396aa132d38c1dfaed8233046e27d5df077a51dd87a6b509a81"
+   "539130a67d28b396aa132d38c1dfaed8233046e27d5df077a51dd87a6b509a81",
+   "90549db5530440999e318560cae62ae333b69e65006e52fb151f2a5cc74b4901",
+   "f7d73cbe01ad95c0138994fa80e9bc49ae662f472218c0db26e94bc48df2e705",
+   "de44feb638cd6415372005051874716da6544fd7e8224f51686270f96acf4c47",
+   "0581f15a955aca4cb1e9d0aae726666ccde6a420000c1cf5486749cef4ad4451",
+   "a119a1e22226cf6662406cf955da18d832a2e8e01ecfc5199f0b792fc35c922a",
+   "3a02ce85fc584c7138026dc9b78dd199ab8386d637516ec5f9a88728200b8a8a",
+   "ead3731b08e4bd6c8334db7509936486d603ab2801f752702c590e7dc28edb66",
+   "7b53852401fc99c6626c8a778a2c6dcfcc93f3f8acfa0948f5d82eb8c669dc46",
+   "ac709114df6de6b85357e72621bfd312a3f924de83b210b266c9b006080dcf70",
+   "5909c8ed74d71dd2c47b6073ad2ad22b86a7b787ec535fa855a4055a04617ffa",
+   "f9abf793731f1575744fc1af4312ef38a2b927e18ce8ca1e06cc068a3a84ceae",
+   "92cf93f4b96e8b69d15905b873e81847e27913cf3e15a893817db4a0f4b634a3"
   ],
   "bc1p4pkr90vrqspmfddplde05v55gelkvcjwhsu93c9m5zu9gwwvgz0qap0vkn": [
    "b0752eed78df817012cdaaec43f9a47f4981ce595747084968b09167d86b9dc1",
@@ -463,9 +465,6 @@
    "31abddb2864cecb7d1f58894bc46d53fa952aedba114676d9152ebc638183e2d"
   ],
   "bc1pk8g4rztfkxs2q9c40g6keeknjw6aadx3kzu4suzlll0remfw7xxs5x9ctv": [
-   "fe639886828af9489c5ea9b64bc38a4dca3521b06fcdb0b31739c91cd300084e",
-   "e777551b81935cfbc0662fd253d2978ad84ac0ca82444cc9aaf6799a0879e323",
-   "9e818b008cd1c942465f8710b49787ff75ee5da220cc22e845965f6c6c5779bd",
    "d1888b57cbf7c0360a29d48781694979637ecdc3ff8ff458215644266561a094",
    "2208d6f28590bc3c5e11ea28d5521e15e016f1e09379fa9c7ef86ff1a1d18c93",
    "afcc8e12ecdfec833f45c31820663a9e51d022363d4d78535a585e284bcee978",
@@ -562,24 +561,12 @@
    "eb7d84e62d48de7d6805cd48ec9c4859f5ed1a14a41555e0eaea1f76afd83e2e",
    "c307b742941387536886708f7ccc6b5560d87110b4155b5ea8ba1a018c8b375a",
    "269a9f03fa7a25ef68772fbf199162a0ed71d93801e005aab997aecbc2ea0fd6",
-   "b30b97f912a2070810f7003d03eb3321674cd3863a560c8e48de120984286d05"
+   "b30b97f912a2070810f7003d03eb3321674cd3863a560c8e48de120984286d05",
+   "252489eaf68dab7c5db15a2fd9b49b53833a401e1c5397bd375d1cc532ec805b",
+   "3833b46cfcaf354fdcd4b373e5d246026b14cab579cb68a1bb7e24f91df5345e",
+   "a7a89d2f7a6a4f5453ac8b78cb136578bd21c21f6f7907a3cdd3aa8dd90e5837"
   ],
   "bc1plzs2lltvv29k603w5m0aqma5e8w0n3pc77dt89l5w9hurmdfgd0swdhspn": [
-   "0065adb83f3559a8dd0373a36fb0ffb95b20a8f79a031dc2f80f3c2150397f82",
-   "98000a2642d9a379efa97bd0aabbfd721ad583044fde789fda1a25702937956a",
-   "46b9fe8a7bf767ed160388c88268e5a13d0e0542f9a2e004f54f9bf861f71092",
-   "1e100ff05b4abaf0fda5df8f28c331465a77f5d119b0c0a9c0c909c284fe20dc",
-   "8287936348b2ff863d2cf10cd456923f0c6a852d7664382bcea3cd0aa7f41d54",
-   "8afdc3a9acd7f2613b40a18d46b2621ce0588f1ab283c033b375347ce26fce44",
-   "0a3bc25e798ecafb64fa4ff06991a007dc35f04e6dfdf6c0209c1dc078cf3054",
-   "59d2c0170d0fdff2023efb935834836c0f9cd0a10c2c1a66166011172a4aff0e",
-   "619508cc32a45d7b97edf099c041706a2f128d8eb7b86df813785796a80e7a0b",
-   "ee821eb2643869dc8dc870c03fa607e6b98ab902b862e0bc0e762c013eee5f00",
-   "5f6045034537a87df6f2c574df3da9aa5620348f2036b7f2d86b3f48f426ea83",
-   "84cae9f5fa1f6ce62504ddf31a5a810ad68b7d7f95e25ea4facd55e4d807aa93",
-   "588e2d081d258d921890459c00134a9a4c9095cb5bbe3d7cc932eebeebd79e9a",
-   "44ac1ea06b0b744af8e494c42494d0b869443225b9e05cfb637f679f5359f2f8",
-   "62b1f9a3e8dbb5979982cab803c8389bc98b64a6d0ba3cf5fb77995fa5ea9bf2",
    "d1b8a27038fc5e3a300ee1383d02a2927bf6a357abcb8a324be475a1e455d09c",
    "ca1afc092746abbf756c586e4fbfb3ef9bbdaae38f964d4c1f36b14a7e40f64d",
    "dd53cffe86898e6ca5767ba07c596dbc4794f0600ae49b1dbef7b75290aa5222",
@@ -664,7 +651,22 @@
    "a3e1fc94749ea7b5e83f4eb4423a34a6f1332f979d757f864133e60b89ad190e",
    "6eae0442105c1330147e1686f750bf26e531bcd080a34289aecdfa4ca6c90cac",
    "39ccdc5acc830d45a4bab28b32afbe139487390e6c4da7f3694e26ae4e59e5a7",
-   "d9f4cdeb0b73b2c4c8d2cdf7d81b0838890505ef0d285b8e10bf01c61e24cd08"
+   "d9f4cdeb0b73b2c4c8d2cdf7d81b0838890505ef0d285b8e10bf01c61e24cd08",
+   "8ccebb17c13d7d40cba71bec8c262b2c0d8a5f354b6f20f58585447d0cdef79c",
+   "ad0990968b84b3ea91f9b2cf37beb73854843b33b1bef9bf72c0ebb789dda1f7",
+   "6791dabc9a3c715ae526cdb639a143f93f3424d5b29573c423f1223b6e95c3e3",
+   "c4b8d86da25080f32318b399b8219835ca52a385b1c3df276c819aafbcdf7a65",
+   "862006a9e3370fdc920dad76df383a958b39c76582d8ea8546e2d8a0fbe7ca5a",
+   "4de6501f7a42fae6c465d49f250d5798b541d45479397e830732a263e0bc3949",
+   "0a0a767970755ba79806dc388e2dd1aff955e54a447da536b636c4c65602b90a",
+   "8280f87c645d7eb857bc74eee5d4db8715c580a140cf2616940c4e1f33e6ae7a",
+   "f2f273a2ade9d1aaa7aa91714cbfb386506d0d162ccb6fa70d821e76d814e286",
+   "0fa79e16f9c972cd7ed5afeeb82240ee754e61d45431d824d8d84fb5e1e839dd",
+   "be57f4b38861c82931ff4f5ac99c8144a46bc7311b73758b54534d1da1599828",
+   "54a95eed47f626df8e04c447ddcab7e6cfadc053f493d75d4e20d309069dfd65",
+   "629d2f4461c4cc42a66558d1de0aad5078984165e46c1e82580bc0d21755709f",
+   "bfd26175447ccd77b1d94b6bfe023351a094ae9017ea2f13631d3e6eee39aa46",
+   "6d1c1e2e915a7f61fd31a58a6a2b799b93ffa0213445783681f55899c56c44ac"
   ],
   "bc1pzg6aed026czampasr6lp7q0eugeptmw789z4d0xm605sc0qm2cmqxf5vtk": [
    "8881915853ffa244a2a2897647330297cae38598940232532026b7bdf49c7faf",
@@ -714,13 +716,15 @@
    "99b695ecee5df609936fed2cddcca51f9ce80a3897e80a81e834080dec82a12a",
    "b10dc1f9418639ee2861c244b3783017c0648abbe909309144da0639b296d8a6",
    "4549ce9dd3df37ad8968c68112ef757d1236f724a37fdd80fa877e04f5459ef5",
-   "42d68125d89aebefdc309d0bc6e136b5a0a65144bf5ffd4ccae05b12a371e456"
+   "42d68125d89aebefdc309d0bc6e136b5a0a65144bf5ffd4ccae05b12a371e456",
+   "ad0990968b84b3ea91f9b2cf37beb73854843b33b1bef9bf72c0ebb789dda1f7",
+   "c4b8d86da25080f32318b399b8219835ca52a385b1c3df276c819aafbcdf7a65",
+   "0a0a767970755ba79806dc388e2dd1aff955e54a447da536b636c4c65602b90a"
   ],
   "bc1pzsygr05uzgtnyfg7a3j0ehjpuph5gaadvjx4gsry52knsvhhz7cqu4fal9": [
    "fb1f6b4e3a7e335ce892bba95d4d9e1f4683cfdb36b6a26bc240750b4755d556"
   ],
   "bc1qj7dam98j6ktjcp320qu77y2vrylv49c2k2hkmu": [
-   "e1563be6f96ba363557de6b29dd20acff49a2de663fe04e8d9dbe80974bb15f3",
    "e0e1b0b0e2838ba2ace6ce414c0005c30bdcc8be93ef45882d74ecea3e1ba0b8",
    "6687c4da5040555b5b1012a4ef5676a772c07496092f93fa37ff76cccba2ae40",
    "d01f714556cec8769fddca31c248bf3829424a0375fade6dbaa3c67035752395",
@@ -819,11 +823,12 @@
    "0688935301193212ffc1f403d69a5dba8873d811b630acc21a3b1c9fcf69fbeb",
    "f1ff50938d111711650db27e16726c38f781cbe22b4e8364dced005b5a552085",
    "0aa8201ce676e2ce5701b4b4acc53d5ad8216dd8d16e79f571e50b4c20adc651",
-   "a319fa09efb9e1519803c2fd1831de3275dade1b265794a38d20d56c3d7fa5fb"
+   "a319fa09efb9e1519803c2fd1831de3275dade1b265794a38d20d56c3d7fa5fb",
+   "ff13e9bd4f480102ea7f406d0cd394b115f9e0a0c4583812bbdf1fc0aa2735bf"
   ]
  },
  "sem_preco": 0,
- "ultimo_run": 1796611823,
+ "ultimo_run": 1796648508,
  "vol": {
   "above": false,
   "last_alert": 1793672951
